@@ -17,7 +17,7 @@ class BaseIntegrator:
 
     @staticmethod    #не підставлятм self автоматично.
     def validate_bounds(a, b):
-        """" Checks whether the condition a < b is T"""
+        """" Checks whether the condition a < b is True"""
         logic_res = a < b
         return logic_res
 

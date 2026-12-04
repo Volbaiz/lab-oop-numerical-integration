@@ -14,7 +14,7 @@ def the_law_of_runge(n, integrator):
     I_clarifying  = I_h2 + delta
     return abs(delta), I_clarifying
 
-def tolerance_of_n(integrator, tol = 6 * 1e-5): # what we need to achive Δ < ε 
+def tolerance_of_n(integrator, tol = 6 * 1e-7): # what we need to achive Δ < ε 
     """ Calculates the minimum number of steps required to achive a given accuracy """
     n = 4
     delta, I_clarifying = the_law_of_runge(n, integrator)
@@ -41,7 +41,7 @@ def main():
     for integrator in full_integrators:
         print(integrator)
         integral_result, final_error, final_steps = tolerance_of_n(integrator)
-        print(f"final result of integration is: {integral_result:.6f}, \n final error is: {final_error:.3f}, \n the final quantity of steps is {final_steps}. \n\n\n")
+        print(f"final result of integration is: {integral_result:.9f}, \n final error is: {final_error:.11f}, \n the final quantity of steps is {final_steps}. \n\n\n")
 
 if __name__ == "__main__":
     main()
