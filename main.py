@@ -23,6 +23,29 @@ def tolerance_of_n(integrator, tol = 6 * 1e-5): # what we need to achive Δ < ε
         delta, I_clarifying = the_law_of_runge(n, integrator)
     return I_clarifying, abs(delta), n * 2 
 
+def main():
+    """ Calculate final results"""
+    a, b = 0, 1
+
+    rectangle_integrator = RectangleIntegrator(a, b, f)
+    trapezoid_integrator = TrapezoidIntegrator(a, b, f)
+    simpson_integrator = SimpsonIntegrator(a, b, f)
+
+    full_integrators = []
+    full_integrators.append(rectangle_integrator)
+    full_integrators.append(trapezoid_integrator)
+    full_integrators.append(simpson_integrator) 
+
+
+
+    for integrator in full_integrators:
+        print(integrator)
+        integral_result, final_error, final_steps = tolerance_of_n(integrator)
+        print(f"final result of integration is: {integral_result:.6f}, \n final error is: {final_error:.3f}, \n the final quantity of steps is {final_steps}. \n\n\n")
+
+if __name__ == "__main__":
+    main()
+    
 
 
 
