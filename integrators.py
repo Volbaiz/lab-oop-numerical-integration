@@ -32,5 +32,23 @@ class BaseIntegrator:
         b = params['b']
         return cls(a, b, function)
 
+class RectangleIntegrator(BaseIntegrator):
+    """" An integrator based on te formula for the mean rectangles"""
+    order, method_name = 2, "RECTANGLES"
+
+    def __init__(self, a, b, function):
+        super().__init__(a, b, function)
+
+    def integrate(self, n):
+        if n <= 0:
+            raise ValueError("The quantity of steps are lower than 0!!!")  
+        else:
+            total_high = 0
+            h = (self.b - self.a) / n
+            for i in range(n): # i = 0, 1, 2, ..., n-1
+                total_high += self.func(self.a + (i * h + h / 2))
+        return total_high * h
+
+
     
 
