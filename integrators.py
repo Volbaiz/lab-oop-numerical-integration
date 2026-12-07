@@ -17,9 +17,9 @@ class BaseIntegrator:
         """" Returns a textual description of the method / limits / accuracy"""
         return f"The formula of calculation is: {self.method_name} on the interval [{self.a}; {self.b}] with order of accuracy O(h^{self.order}). And the last result of integration is equal to {self.last_result}."
 
-    def show_lust_result(self):
-        """" Returns the last result of integration  or None if the integration has not been performed yet """
-        print(f"The last result of integration {self.method_name} is equal to {self.last_result}.")
+    # def show_lust_result(self):
+    #     """" Returns the last result of integration  or None if the integration has not been performed yet """
+    #     print(f"The last result of integration {self.method_name} is equal to {self.last_result}.")
     
     @staticmethod    #не підставлятм self автоматично.
     def validate_bounds(a, b):
