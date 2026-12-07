@@ -37,12 +37,11 @@ def main():
     full_integrators.append(simpson_integrator) 
 
 
-
     for integrator in full_integrators:
-        print(integrator)
         integral_result, final_error, final_steps = tolerance_of_n(integrator)
-        print(f"final result of integration is: {integral_result:.9f}, \n final error is: {final_error:.11f}, \n the final quantity of steps is {final_steps}. \n\n\n")
-        integrator.show_lust_result()
+        print(f"final result of integration is: {integral_result:.9f}, \n final error is: {final_error:.11f}, \n the final quantity of steps is {final_steps}.")
+        print(integrator)
+        print("------------------------------------------------------------\n\n\n")
 
 if __name__ == "__main__":
     main()
