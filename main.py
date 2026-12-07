@@ -4,7 +4,7 @@ from integrators import TrapezoidIntegrator, RectangleIntegrator, SimpsonIntegra
 
 def f(x):
     """ The integrand """
-    return math.cos(x) * math.exp(-(x ** 2))       #(math.cos(x) - 1) / (x ** 2 )
+    return math.cos(x) * math.exp(-(x ** 2))    #(math.cos(x) - 1) / (x ** 2 )
 
 def the_law_of_runge(n, integrator):
     """ Calculates tthe error using Runge`s rule"""
@@ -14,7 +14,7 @@ def the_law_of_runge(n, integrator):
     I_clarifying  = I_h2 + delta
     return abs(delta), I_clarifying
 
-def tolerance_of_n(integrator, tol = 6 * 1e-7): # what we need to achive Δ < ε 
+def tolerance_of_n(integrator, tol = 1 * 1e-4): # what we need to achive Δ < ε 
     """ Calculates the minimum number of steps required to achive a given accuracy """
     n = 4
     delta, I_clarifying = the_law_of_runge(n, integrator)
@@ -42,6 +42,7 @@ def main():
         print(integrator)
         integral_result, final_error, final_steps = tolerance_of_n(integrator)
         print(f"final result of integration is: {integral_result:.9f}, \n final error is: {final_error:.11f}, \n the final quantity of steps is {final_steps}. \n\n\n")
+        integrator.show_lust_result()
 
 if __name__ == "__main__":
     main()
